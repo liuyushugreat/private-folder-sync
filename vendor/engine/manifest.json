@@ -1,0 +1,21 @@
+{
+  "engine": "Syncthing",
+  "version": "v2.2.0",
+  "license": "MPL-2.0 (see engine/LICENSE.txt)",
+  "fetchedAt": "2026-12-20T02:27:47.624Z",
+  "source": "https://github.com/syncthing/syncthing/releases/tag/v2.2.0",
+  "artifacts": {
+    "win": {
+      "file": "syncthing-windows-amd64-v2.2.0.zip",
+      "url": "https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-windows-amd64-v2.2.0.zip",
+      "sha256": "b1d231de3656f3f0160f0cac88c6652da8e568827971a7b418b2c07de3184315",
+      "binary": "engine/win/syncthing.exe"
+    },
+    "mac": {
+      "file": "syncthing-macos-universal-v2.2.0.zip",
+      "url": "https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-macos-universal-v2.2.0.zip",
+      "sha256": "1bba6d628e0a5598aa24422ab9ccd0045f2bbfdd136468995991848085e3ea08",
+      "binary": "engine/mac/syncthing"
+    }
+  }
+}

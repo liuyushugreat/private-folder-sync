@@ -1,0 +1,93 @@
+appId: com.cloudsync.desktop
+productName: 私有同步
+copyright: Copyright © 2026 CloudSync
+
+directories:
+  output: release
+  buildResources: build
+
+asar: true
+npmRebuild: false
+compression: normal
+
+# Only the compiled app goes into app.asar. Runtime data lives outside the install directory.
+files:
+  - dist/**/*
+  - package.json
+
+# The bundled engine directory is selected per platform via the ${os} macro (win / mac).
+extraResources:
+  - from: assets
+    to: assets
+    filter:
+      - "**/*"
+  - from: vendor/engine/${os}
+    to: engine/${os}
+    filter:
+      - "**/*"
+  - from: vendor/engine/LICENSE.txt
+    to: engine/LICENSE.txt
+  - from: vendor/engine/AUTHORS.txt
+    to: engine/AUTHORS.txt
+  - from: vendor/engine/SYNCTHING-README.txt
+    to: engine/SYNCTHING-README.txt
+  - from: vendor/engine/manifest.json
+    to: engine/manifest.json
+
+afterPack: scripts/after-pack.cjs
+
+win:
+  icon: build/icon.ico
+  executableName: CloudSync
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: CloudSync-Setup-${version}-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 私有同步
+  uninstallDisplayName: 私有同步
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  installerLanguages:
+    - zh_CN
+    - en_US
+  language: "2052"
+
+mac:
+  icon: build/icon.icns
+  category: public.app-category.productivity
+  darkModeSupport: true
+  # Private two-machine build: ad-hoc sign so Apple Silicon runs the app without a paid
+  # Developer ID. Replace "-" with your Developer ID Application identity for distribution.
+  identity: "-"
+  binaries:
+    - Contents/Resources/engine/mac/syncthing
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+  artifactName: CloudSync-${version}-${arch}.${ext}
+  extendInfo:
+    CFBundleDisplayName: 私有同步
+    CFBundleName: 私有同步
+    LSMinimumSystemVersion: "11.0"
+    NSRequiresAquaSystemAppearance: false
+
+dmg:
+  artifactName: CloudSync-${version}-${arch}.${ext}
+  title: 私有同步 ${version}

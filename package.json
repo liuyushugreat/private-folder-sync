@@ -1,0 +1,47 @@
+{
+  "name": "private-folder-sync",
+  "productName": "私有同步",
+  "version": "1.5.0",
+  "description": "依托 Tailscale 的 Windows 与 macOS 私有文件夹双向同步客户端",
+  "private": true,
+  "main": "dist/main/index.cjs",
+  "author": "liuyushugreat",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liuyushugreat/private-folder-sync.git"
+  },
+  "homepage": "https://github.com/liuyushugreat/private-folder-sync#readme",
+  "scripts": {
+    "engine:fetch": "node scripts/fetch-engine.mjs",
+    "build:main": "node scripts/build-main.mjs",
+    "build:renderer": "vite build",
+    "build": "npm run typecheck && npm run build:main && npm run build:renderer",
+    "dev": "node scripts/dev.mjs",
+    "start": "electron .",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && vue-tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run",
+    "test:e2e": "node scripts/e2e.mjs",
+    "pack:win": "npm run build && electron-builder --win --x64 --publish never",
+    "pack:mac": "npm run build && electron-builder --mac --publish never",
+    "pack:mac:universal": "npm run build && electron-builder --mac --universal --publish never",
+    "pack:dir": "npm run build && electron-builder --dir --publish never"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "@vitejs/plugin-vue": "6.1.2",
+    "adm-zip": "0.5.16",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2",
+    "vue": "3.5.48",
+    "vue-tsc": "3.4.3"
+  }
+}

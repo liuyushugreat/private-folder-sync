@@ -1,0 +1,19 @@
+node_modules/
+dist/
+release/
+.tmp/
+coverage/
+*.log
+*.tsbuildinfo
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Syncthing binaries are fetched and SHA-256 verified by `npm run engine:fetch`
+vendor/engine/win/
+vendor/engine/mac/
+
+# Private deployment helper scripts (contain machine-specific Tailscale addresses)
+scripts/mac-bootstrap.sh
+scripts/mac-update-*.sh
